@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iCloud Rescue PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080a0f;color:#f4f5f8;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ padding:25px 15px;
+}
+.app{max-width:1050px;margin:auto}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid #222630;padding-bottom:22px;margin-bottom:28px
+}
+.logo{display:flex;align-items:center;gap:12px}
+.logoIcon{
+ background:#222b3b;border:1px solid #34445d;
+ padding:12px;border-radius:14px;font-size:23px
+}
+h1{font-size:20px;margin:0}
+.sub{font-size:12px;color:#777f90;margin-top:5px}
+.status{color:#51d99b;font-size:12px}
+.hero{margin-bottom:25px}
+.hero h2{font-size:30px;margin:0 0 8px}
+.hero p{color:#858d9d;font-size:14px}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:18px
+}
+.card{
+ background:#11151e;border:1px solid #252b38;
+ border-radius:17px;padding:22px
+}
+.card h3{margin:0 0 19px;font-size:16px}
+label{
+ display:block;color:#9da6b6;font-size:12px;margin:14px 0 7px
+}
+input,select{
+ width:100%;padding:13px;background:#090d15;
+ color:white;border:1px solid #303747;border-radius:9px;
+ outline:none;font-size:14px
+}
+input:focus,select:focus{border-color:#648cff}
+button{
+ border:0;border-radius:10px;padding:13px 17px;
+ font-weight:700;cursor:pointer;font-size:13px
+}
+.primary{
+ background:#4778ff;color:white;width:100%;margin-top:20px
+}
+.primary:hover{background:#6590ff}
+.secondary{background:#222a39;color:white}
+.result{display:none;margin-top:20px}
+.resultTop{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin-bottom:18px
+}
+.tag{
+ font-size:11px;padding:7px 10px;border-radius:20px;
+ background:#193b2d;color:#5ee3a4
+}
+.price{
+ font-size:35px;font-weight:800;margin:10px 0;
+ color:#65a0ff
+}
+.muted{color:#7f899a;font-size:12px}
+.info{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px
+}
+.info div{
+ background:#0b0f17;border-radius:10px;padding:12px;
+ min-width:0;overflow-wrap:anywhere
+}
+.info small{color:#798397;display:block;margin-bottom:6px}
+.info strong{font-size:13px}
+.warning{
+ margin-top:15px;padding:12px;border-radius:10px;
+ background:#292315;color:#eacb7b;font-size:11px;line-height:1.6
+}
+.history{margin-top:20px}
+.historyHead{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;flex-wrap:wrap
+}
+table{width:100%;border-collapse:collapse;margin-top:15px;font-size:12px}
+th,td{text-align:left;padding:13px 8px;border-bottom:1px solid #252b38}
+th{color:#778195;font-weight:500}
+td{color:#d9dfeb}
+.empty{text-align:center;color:#717b8e;padding:30px}
+.footer{text-align:center;color:#50596a;font-size:11px;margin:30px}
+@media(max-width:650px){
+ .grid{grid-template-columns:1fr}
+ .hero h2{font-size:25px}
+ .card{padding:17px}
+ .history{overflow-x:auto}
+ table{min-width:500px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+ <div class="logo">
+  <div class="logoIcon"></div>
+  <div>
+   <h1>iCloud Rescue PRO</h1>
+   <div class="sub">DEVICE INSPECTOR · DEMO SYSTEM</div>
+  </div>
+ </div>
+ <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<section class="hero">
+ <h2>Проверка устройства</h2>
+ <p>Информация об iPhone, демонстрационный статус и оценочная стоимость.</p>
+</section>
+
+<div class="grid">
+ <section class="card">
+  <h3>01 / Данные устройства</h3>
+
+  <label>Серийный номер</label>
+  <input id="serial" placeholder="Например, F2LXXXXXXX">
+
+  <label>IMEI (необязательно)</label>
+  <input id="imei" placeholder="Введите IMEI">
+
+  <label>Модель iPhone</label>
+  <select id="model">
+   <option value="11">iPhone 11</option>
+   <option value="11pro">iPhone 11 Pro</option>
+   <option value="12">iPhone 12</option>
+   <option value="12pro">iPhone 12 Pro</option>
+   <option value="13">iPhone 13</option>
+   <option value="13pro">iPhone 13 Pro</option>
+   <option value="14">iPhone 14</option>
+   <option value="14pro">iPhone 14 Pro</option>
+   <option value="15">iPhone 15</option>
+   <option value="15pro" selected>iPhone 15 Pro</option>
+   <option value="16">iPhone 16</option>
+   <option value="16pro">iPhone 16 Pro</option>
+   <option value="17">iPhone 17</option>
+   <option value="17pro">iPhone 17 Pro</option>
+  </select>
+
+  <label>Объём памяти</label>
+  <select id="storage">
+   <option value="64">64 GB</option>
+   <option value="128">128 GB</option>
+   <option value="256" selected>256 GB</option>
+   <option value="512">512 GB</option>
+   <option value="1024">1 TB</option>
+   <option value="2048">2 TB</option>
+  </select>
+
+  <label>Предполагаемый статус</label>
+  <select id="lock">
+   <option value="unknown">Неизвестно</option>
+   <option value="locked">Activation Lock включён</option>
+   <option value="clean">Блокировка не обнаружена</option>
+   <option value="owner">Требуется подтверждение владельца</option>
+  </select>
+
+  <button class="primary" onclick="checkDevice()">⌕ ПРОВЕРИТЬ УСТРОЙСТВО</button>
+ </section>
+
+ <section class="card">
+  <h3>02 / Результат проверки</h3>
+  <div id="placeholder" class="empty">
+   <div style="font-size:40px;margin-bottom:12px">📱</div>
+   Здесь появится информация об устройстве
+   <p class="muted">Заполни данные слева и нажми проверку</p>
+  </div>
+
+  <div id="result" class="result">
+   <div class="resultTop">
+    <strong id="resultModel">iPhone</strong>
+    <span class="tag">DEMO RESULT</span>
+   </div>
+
+   <div class="muted">ДЕМОНСТРАЦИОННАЯ ОЦЕНКА</div>
+   <div class="price" id="price">500 ₽</div>
+   <div class="muted">Условная стоимость для симулятора</div>
+
+   <div class="info">
+    <div><small>Серийный номер</small><strong id="rserial">—</strong></div>
+    <div><small>Память</small><strong id="rstorage">—</strong></div>
+    <div><small>IMEI</small><strong id="rimei">—</strong></div>
+    <div><small>Activation Lock</small><strong id="rlock">—</strong></div>
+    <div><small>Состояние проверки</small><strong>Симуляция</strong></div>
+    <div><small>Источник данных</small><strong>Локальный ввод</strong></div>
+   </div>
+
+   <div class="warning">
+    ⚠ Результат полностью демонстрационный. Данные не проверяются
+    на серверах Apple. Стоимость не является реальной оценкой или
+    предложением о покупке. Activation Lock можно проверить только
+    официальными средствами с участием владельца устройства.
+   </div>
+  </div>
+ </section>
+</div>
+
+<section class="card history">
+ <div class="historyHead">
+  <h3 style="margin:0">03 / История проверок</h3>
+  <select id="sort" onchange="renderHistory()" style="width:auto">
+   <option value="new">Сначала новые</option>
+   <option value="high">Дорогие сверху</option>
+   <option value="low">Дешёвые сверху</option>
+  </select>
+ </div>
+ <div id="historyContent" class="empty">История пока пустая</div>
+</section>
+
+<div class="footer">
+ iCloud Rescue PRO · Demo Interface · Not affiliated with Apple
+</div>
+</div>
+
+<script>
+const names={
+ "11":"iPhone 11",
+ "11pro":"iPhone 11 Pro",
+ "12":"iPhone 12",
+ "12pro":"iPhone 12 Pro",
+ "13":"iPhone 13",
+ "13pro":"iPhone 13 Pro",
+ "14":"iPhone 14",
+ "14pro":"iPhone 14 Pro",
+ "15":"iPhone 15",
+ "15pro":"iPhone 15 Pro",
+ "16":"iPhone 16",
+ "16pro":"iPhone 16 Pro",
+ "17":"iPhone 17",
+ "17pro":"iPhone 17 Pro"
+};
+
+const base={
+ "11":500,"11pro":550,
+ "12":600,"12pro":650,
+ "13":700,"13pro":800,
+ "14":850,"14pro":950,
+ "15":1000,"15pro":1150,
+ "16":1250,"16pro":1350,
+ "17":1400,"17pro":1500
+};
+
+let history=[];
+
+function calculate(model,storage){
+ let price=base[model];
+ if(storage>=128)price+=50;
+ if(storage>=256)price+=50;
+ if(storage>=512)price+=100;
+ if(storage>=1024)price+=150;
+ return Math.min(1500,price);
+}
+
+function checkDevice(){
+ const serial=document.getElementById("serial").value.trim();
+ const imei=document.getElementById("imei").value.trim();
+ const model=document.getElementById("model").value;
+ const storage=Number(document.getElementById("storage").value);
+ const lock=document.getElementById("lock").value;
+
+ if(!serial){
+  alert("Введите серийный номер!");
+  return;
+ }
+
+ const price=calculate(model,storage);
+ const lockNames={
+  unknown:"Неизвестно",
+  locked:"Заявлено: заблокирован",
+  clean:"Заявлено: чистый",
+  owner:"Нужна проверка владельца"
+ };
+
+ const item={
+  serial,imei,model,storage,price,
+  lock:lockNames[lock],
+  date:new Date().toLocaleString("ru-RU")
+ };
+
+ document.getElementById("placeholder").style.display="none";
+ document.getElementById("result").style.display="block";
+
+ document.getElementById("resultModel").textContent=names[model];
+ document.getElementById("price").textContent=price.toLocaleString("ru-RU")+" ₽";
+ document.getElementById("rserial").textContent=serial;
+ document.getElementById("rstorage").textContent=storage+" GB";
+ document.getElementById("rimei").textContent=imei||"Не указан";
+ document.getElementById("rlock").textContent=lockNames[lock];
+
+ history.unshift(item);
+ renderHistory();
+}
+
+function renderHistory(){
+ const box=document.getElementById("historyContent");
+ let list=[...history];
+ const sort=document.getElementById("sort").value;
+
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+
+ if(!list.length){
+  box.className="empty";
+  box.innerHTML="История пока пустая";
+  return;
+ }
+
+ box.className="";
+ box.innerHTML=`
+ <table>
+ <thead><tr>
+ <th>Модель</th><th>Серийный номер</th>
+ <th>Память</th><th>Статус</th><th>Оценка</th>
+ </tr></thead>
+ <tbody>
+ ${list.map(x=>`
+ <tr>
+ <td>${names[x.model]}</td>
+ <td>${escapeHTML(x.serial)}</td>
+ <td>${x.storage} GB</td>
+ <td>${x.lock}</td>
+ <td style="color:#70a3ff;font-weight:bold">${x.price} ₽</td>
+ </tr>`).join("")}
+ </tbody></table>`;
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+</script>
+</body>
+</html>
